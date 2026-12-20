@@ -1,100 +1,887 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html class="light" dir="rtl" lang="ar">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="صفحة brhoyy الشخصية — تجربة ويب بسيطة واحترافية مستضافة على GitHub Pages." />
-  <title>brhoyy | صفحتي</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8"/>
+    <title>المتجر الذكي | اطلب اللي تحتاجه بشكل مرتّب ومنسّق</title>
+    <meta name="description" content="المتجر الذكي — اختر الفئة، اكتب طلبك، وأرسل قائمتك عبر واتساب بكل سهولة. عناية وتجميل، ورد وهدايا، عود وبخور، قهوة مختصة والمزيد."/>
+    <meta name="theme-color" content="#3d2610"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="المتجر الذكي"/>
+    <meta property="og:description" content="اطلب اللي تحتاجه بشكل مرتّب ومنسّق، وأرسل قائمتك عبر واتساب."/>
+    <meta property="og:url" content="https://brawn11.github.io/brhoyy/"/>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Kufi Arabic', 'Inter', sans-serif;
+            background: #fbfaf8;
+            height: 100dvh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .font-display-lg {
+            font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* الهيدر العصري */
+        .modern-header {
+            background: #ffffff;
+            border-bottom: 1px solid #f0efec;
+            flex-shrink: 0;
+            z-index: 40;
+            padding: 0 1.25rem;
+            height: 4.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, #5c3d1a 0%, #3d2610 100%);
+            border-radius: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4b68a;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(92, 61, 26, 0.15);
+        }
+
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .brand-info h1 {
+            font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1a1a18;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .brand-info p {
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #8a8680;
+            letter-spacing: -0.01em;
+        }
+
+        .whatsapp-header-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: #5c3d1a;
+            color: #d4b68a;
+            border-radius: 0.7rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-header-btn:hover {
+            background: #3d2610;
+            transform: scale(1.04);
+        }
+
+        .whatsapp-header-btn:active {
+            transform: scale(0.94);
+        }
+
+        .whatsapp-header-btn .icon {
+            font-size: 1.25rem;
+        }
+
+        /* الشبكة */
+        .categories-grid {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.875rem;
+            align-content: start;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (min-width: 640px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.25rem;
+                padding: 1.75rem;
+            }
+        }
+
+        /* بطاقة الفئة */
+        .category-card {
+            position: relative;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: #e8e6e1;
+            transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.25s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .category-card:active {
+            transform: scale(0.97);
+        }
+
+        .category-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0.78) 100%);
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0.875rem 1rem;
+            color: #ffffff;
+            z-index: 2;
+        }
+
+        .card-content h4 {
+            font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.1rem;
+            letter-spacing: -0.01em;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+        }
+
+        .card-content p {
+            font-size: 0.65rem;
+            font-weight: 500;
+            opacity: 0.9;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+        }
+
+        /* المودال */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-overlay.hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-dialog {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 24rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+            animation: slideUp 0.35s cubic-bezier(0.21, 1.11, 0.35, 1);
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.25rem 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .modal-header-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .modal-header-text h3 {
+            font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a1a18;
+            margin-bottom: 0.1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .modal-header-text p {
+            font-size: 0.675rem;
+            color: #8a8680;
+            font-weight: 500;
+        }
+
+        .modal-close-btn {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            border: 1px solid #e8e6e1;
+            background: #fbfaf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #5c5852;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .modal-close-btn:hover {
+            background: #f0efec;
+            border-color: #d5d1c9;
+        }
+
+        .modal-body {
+            padding: 0 1.25rem 1.25rem;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #f5f3ef;
+            padding: 0.35rem 0.65rem;
+            border-radius: 0.5rem;
+            font-size: 0.675rem;
+            font-weight: 600;
+            color: #4a4640;
+            margin-bottom: 0.6rem;
+        }
+
+        .welcome-text {
+            font-size: 0.75rem;
+            color: #5c5852;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .custom-order-hint {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #fdfaf5 0%, #f9f4ea 100%);
+            border: 1px solid #e8dcc8;
+            border-radius: 0.75rem;
+            padding: 0.65rem 0.75rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .custom-order-hint .hint-icon {
+            color: #5c3d1a;
+            font-size: 1rem;
+            flex-shrink: 0;
+            margin-top: 0.05rem;
+        }
+
+        .custom-order-hint p {
+            font-size: 0.675rem;
+            color: #5c4a2e;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .input-group {
+            margin-bottom: 0.9rem;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1a1a18;
+            margin-bottom: 0.35rem;
+        }
+
+        .phone-input {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border: 1.5px solid #e8e6e1;
+            border-radius: 0.85rem;
+            font-size: 1rem;
+            background: #fbfaf8;
+            color: #1a1a18;
+            transition: all 0.2s ease;
+            outline: none;
+            font-family: 'Inter', 'Noto Kufi Arabic', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .phone-input:focus {
+            border-color: #5c3d1a;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(92, 61, 26, 0.06);
+        }
+
+        .input-hint {
+            font-size: 0.625rem;
+            color: #a09c94;
+            margin-top: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.85rem;
+            border: 2px solid #5c3d1a;
+            border-radius: 0.85rem;
+            background: #5c3d1a;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: all 0.25s ease;
+            letter-spacing: -0.01em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .submit-btn:hover {
+            background: #4a2f12;
+            border-color: #4a2f12;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(92, 61, 26, 0.25);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+            background: #3d2610;
+        }
+
+        /* حالة النجاح */
+        .success-state {
+            display: none;
+            text-align: center;
+            padding: 1rem 0.5rem;
+        }
+
+        .success-state.active {
+            display: block;
+        }
+
+        .form-state.hidden {
+            display: none;
+        }
+
+        .success-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            background: #f5f0e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            color: #5c3d1a;
+            font-size: 1.75rem;
+        }
+
+        .success-state h4 {
+            font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a1a18;
+            margin-bottom: 0.3rem;
+        }
+
+        .success-state p {
+            font-size: 0.7rem;
+            color: #6b6660;
+            line-height: 1.5;
+        }
+
+        /* تنبيهات */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.85rem;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.775rem;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+            animation: toastIn 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .toast-error {
+            background: #dc2626;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* شريط التمرير */
+        .categories-grid::-webkit-scrollbar {
+            width: 4px;
+        }
+        .categories-grid::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .categories-grid::-webkit-scrollbar-thumb {
+            background: #d5d3ce;
+            border-radius: 10px;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#fbfaf8",
+                        "primary": "#1a1a18",
+                        "outline": "#8a8680",
+                    },
+                    borderRadius: {
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    },
+                    fontFamily: {
+                        "display-lg": ["Plus Jakarta Sans", "Noto Kufi Arabic"],
+                        "body": ["Inter", "Noto Kufi Arabic"],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-  <div class="glow glow-one"></div>
-  <div class="glow glow-two"></div>
+<body class="bg-surface text-primary antialiased">
 
-  <header class="site-header">
-    <a class="logo" href="#" aria-label="brhoyy">brhoyy<span>.</span></a>
-    <button id="themeToggle" class="theme-toggle" type="button" aria-label="تبديل المظهر">🌙</button>
-  </header>
-
-  <main>
-    <section class="hero">
-      <p class="eyebrow">أهلًا بك في صفحتي</p>
-      <h1>مرحبًا، أنا <span class="gradient-text">brhoyy</span> 👋</h1>
-      <p class="lead">
-        هذه صفحة بسيطة واحترافية بنيتها ونشرتها عبر GitHub Pages.
-        بداية صغيرة اليوم… ومشاريع أكبر قادمة بإذن الله.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#about">تعرّف عليّ</a>
-        <a class="btn btn-ghost" href="#features">ماذا أقدّم؟</a>
-      </div>
-    </section>
-
-    <section id="about" class="card about">
-      <h2>نبذة عني</h2>
-      <p>
-        أحب صناعة المحتوى والتجارب الرقمية، وأتعلم كل يوم شيئًا جديدًا في
-        التصميم والبرمجة وصناعة الفيديو. هذه الصفحة هي مساحتي الأولى على الويب.
-      </p>
-    </section>
-
-    <section id="features" class="features">
-      <article class="card feature">
-        <div class="icon">🎬</div>
-        <h3>صناعة المحتوى</h3>
-        <p>فيديوهات قصيرة وأفكار إبداعية بأسلوب ممتع وجذاب.</p>
-      </article>
-      <article class="card feature">
-        <div class="icon">💻</div>
-        <h3>تطوير الويب</h3>
-        <p>صفحات سريعة ومتجاوبة تعمل بشكل جميل على الجوال والحاسوب.</p>
-      </article>
-      <article class="card feature">
-        <div class="icon">🚀</div>
-        <h3>مشاريع قادمة</h3>
-        <p>أفكار جديدة قيد التجربة والتطوير، تابعني لترى ما هو قادم.</p>
-      </article>
-    </section>
-
-    <section id="links" class="card links-card">
-      <h2>تابعني على حساباتي</h2>
-      <p>كل جديدي تجده هنا، يسعدني تواصلك ومتابعتك.</p>
-      <div class="social-links">
-        <a class="social-link instagram" href="https://www.instagram.com/dkany_sa" target="_blank" rel="noopener">
-          <span class="social-icon">📸</span>
-          <span class="social-text">
-            <strong>إنستغرام</strong>
-            <small>@dkany_sa</small>
-          </span>
-          <span class="social-arrow">←</span>
+    <!-- هيدر عصري -->
+    <header class="modern-header">
+        <div class="brand-section">
+            <div class="brand-logo">
+                <span class="material-symbols-outlined" style="font-size:1.3rem;">diamond</span>
+            </div>
+            <div class="brand-info">
+                <h1>المتجر الذكي</h1>
+                <p>اطلب اللي تحتاجه بشكل مرتّب ومنسّق</p>
+            </div>
+        </div>
+        <a href="https://wa.me/966500000000" target="_blank" class="whatsapp-header-btn" aria-label="واتساب">
+            <span class="material-symbols-outlined icon">chat</span>
         </a>
-        <a class="social-link github" href="https://github.com/brawn11" target="_blank" rel="noopener">
-          <span class="social-icon">🐙</span>
-          <span class="social-text">
-            <strong>GitHub</strong>
-            <small>@brawn11</small>
-          </span>
-          <span class="social-arrow">←</span>
-        </a>
-      </div>
-    </section>
+    </header>
 
-    <section class="card counter-card">
-      <h2>جرّب بنفسك</h2>
-      <p>كم مرة ستضغط الزر؟</p>
-      <div class="counter">
-        <button id="decrement" type="button" aria-label="إنقاص">−</button>
-        <output id="count">0</output>
-        <button id="increment" type="button" aria-label="زيادة">+</button>
-      </div>
-    </section>
-  </main>
+    <!-- شبكة الفئات -->
+    <div class="categories-grid" id="categoriesGrid">
 
-  <footer>
-    <p>صُنع بحب بواسطة <strong>brhoyy</strong> · <span id="year"></span></p>
-  </footer>
+        <!-- Category 1: عناية وتجميل -->
+        <div data-category="عناية وتجميل" data-title="العناية والتجميل" data-desc="مستحضرات تجميل وعناية بالبشرة" data-message="أحدث منتجات العناية بالبشرة والمكياج من أفخم الماركات العالمية." data-button="📦 إرسال القائمة" class="category-card" onclick="openModal(this)">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF5Aad2ecPYa_bOANOat6f7GD6EuYQRmXNIc06KkVlQMqQbUEupCxHLZBK69joLDwru3eRtb4vtInVuSYW1EA4A1r_niyOyRCjFcJB76z9j8Iu49ZOdGNkOPb1RzTw5xcuqwV_jIaPP46MOOSmesT6GCin_H-FRk3DN8qIH-6jC6Cu5olsz4rq6t-Y_TzUVqJebosznOHvtLnwrR04KtPe5BY_l22Nbub2-CtXyPjR3HdG6AMUIhmfDd-tcdhhmtKHi56nIFIsvY0F" alt="عناية وتجميل" loading="lazy"/>
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h4>عناية وتجميل</h4>
+                <p>منتجات فاخرة للعناية ببشرتك</p>
+            </div>
+        </div>
 
-  <script src="script.js"></script>
+        <!-- Category 2: تنسيق ورد -->
+        <div data-category="تنسيق ورد" data-title="تنسيق الورد" data-desc="باقات ورد طبيعي فاخر" data-message="أروع باقات الورد الطبيعي والتنسيقات الفريدة لجميع المناسبات." data-button="💐 إرسال القائمة" class="category-card" onclick="openModal(this)">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmNwcA3Nt29nJuadOxtBK90DcBz6c-Nc8TmrJ2Ul_7BrvJCq14gjVqknHltmUeR16vWhs4WTRyCMh4z1Wfs-HhsA3lE-CC_CoWRhbBo9WNRrpMmRyAE9Hq5zNKa2StQZh5ecAaJjGy1CGNBtKE0VgPt-uRcxpn6gd_xcPCEGdWtXenUVJ9CRxADh5AWs35qi3FjHcHoqeaR7gsTsFo6mskSo43EWavNRqtbWUJgkIoA-Dz4dIQDJJvMccrTI4emrCAiDPVD3RinNj2" alt="تنسيق ورد" loading="lazy"/>
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h4>تنسيق ورد</h4>
+                <p>باقات استثنائية لكافة المناسبات</p>
+            </div>
+        </div>
+
+        <!-- Category 3: هدايا وتوزيعات -->
+        <div data-category="هدايا وتوزيعات" data-title="الهدايا والتوزيعات" data-desc="هدايا فاخرة مصممة خصيصاً" data-message="تشكيلة مميزة من الهدايا والتوزيعات التي تترك أثراً لا يُنسى." data-button="🎁 إرسال القائمة" class="category-card" onclick="openModal(this)">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0aDeRWl-hfwzZ6yDSjelLC2J3-zeJAd3w36iLWh5yP5xE0xfrfUR9QKHV-E1tfFmXS41ZlxXMJ4pU_BzYdFhBBD195EYOstORbKYdrUNR9L-CzENqkQ3_wOFjyjAn_EvOhce7ZYtosOAPNFz-oCQtLIf4hLzFnEKbtKbwFsxWxhaYUof3y0Zaj14HoNqxwyx1ZKo7YCYBUXpIObF7sJvrqxtHL-3WJYVcdM_FgQ9tTTZKL-AvuOYvjoQbU17Y-kAbz304_WlGHSHH" alt="هدايا وتوزيعات" loading="lazy"/>
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h4>هدايا وتوزيعات</h4>
+                <p>هدايا فاخرة مصممة خصيصاً لك</p>
+            </div>
+        </div>
+
+        <!-- Category 4: عود وبخور -->
+        <div data-category="عود وبخور" data-title="العود والبخور" data-desc="أجود أنواع العود والمسك العربي" data-message="أفخر أنواع العود والبخور والعطور العربية الفاخرة." data-button="🕯️ إرسال القائمة" class="category-card" onclick="openModal(this)">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCizwroLD3QrBV3ADMEd9unDdnusm63wYeZP-ryFl0y7qcQrEvuz-p_tM3a3V4bq9zNmhIi13ByHwMElDk8b95lK9qV7eVRCdBfMP3AIrZSzGxSzr56CpU4-eNoaqTfL8tLMRdoyqJwewqlS5osGfSRlI6zCurIvdFjMeS2NrjODmnRq9e77uJjaV9XNsZQyhypUDulFZUjuswJkoaEXTQuMwX1NusNemr0_tV56ewCQV8mIfYgaSxn0MwhEy3t-U3ZFJpRWVWDGweJ" alt="عود وبخور" loading="lazy"/>
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h4>عود وبخور</h4>
+                <p>أجود أنواع العود والمسك العربي</p>
+            </div>
+        </div>
+
+        <!-- Category 5: القهوة المختصة -->
+        <div data-category="القهوة المختصة" data-title="القهوة المختصة" data-desc="تحميص طازج وأصناف عالمية" data-message="أفضل أنواع البن المحمص طازجاً من أجود المزارع حول العالم." data-button="☕ إرسال القائمة" class="category-card" onclick="openModal(this)">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGFe6TK1B52I6cjIDYOA1yAW1pPEP35I6VwQGjJsurWXxAW5psFL8WYI0E8LYD3PdS_st1cEFPeO40fpf5Bwn5EEyWQ2B-Y0_F84FQLsSFMQgLttZBN_r49EAsya64O0UP32gPiU8EXgsX_39ImGrDqE_DqqjJcSyIE5ryeRed5yJEf9KcMiRqe7L8jToMd0bMdBFuaxDzZKX3BECg0UgOthJ8FL2KrezQlBpodhqAiZsT0cWw913dX1SgSzXthJUFXB1lkncOD7MA" alt="القهوة المختصة" loading="lazy"/>
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h4>القهوة المختصة</h4>
+                <p>تحميص طازج وأصناف عالمية</p>
+            </div>
+        </div>
+
+        <!-- Category 6: مستلزمات المتاجر -->
+        <div data-category="مستلزمات المتاجر" data-title="مستلزمات المتاجر" data-desc="حلول متكاملة لتجهيز متجرك" data-message="أفضل مستلزمات تجهيز المتاجر من تغليف وأدوات عرض بجودة عالية." data-button="🏪 إرسال القائمة" class="category-card" onclick="openModal(this)">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoH2G7HL7SSVSYvi54WgQyDvuJjTNAiuSD7hKlpk1eLxEj0HGyrpUZUUz5fCUs554q1UQyUGY0hWsdGHyVASxB8NiwJz9kSRnjTVIDNr-txIhzLdEPfb9bcskcn15ycZmk2QXZmNbPBDHaDbbMBN541m82swoPynyBXb49VQW8D3fMrX86nzoaG4scKqVGWq2_-ARo3-HAVevDsxwqPVz0e4YZyfJoRAZ0toah7NxsOllpvtffD-Zn_8nF1UCiftfoigekJ38qpPcV" alt="مستلزمات المتاجر" loading="lazy"/>
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h4>مستلزمات المتاجر</h4>
+                <p>حلول متكاملة لتجهيز متجرك</p>
+            </div>
+        </div>
+
+        <!-- Category 7: السفر والسياحة -->
+        <div data-category="السفر والسياحة" data-title="السفر والسياحة" data-desc="باقات سفر فاخرة وتجارب استثنائية" data-message="باقات سياحية مميزة وأفضل الوجهات العالمية مع خدمات راقية." data-button="✈️ إرسال القائمة" class="category-card" onclick="openModal(this)">
+            <img src="https://images.pexels.com/photos/3278215/pexels-photo-3278215.jpeg?auto=compress&cs=tinysrgb&w=600" alt="السفر والسياحة" loading="lazy"/>
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h4>السفر والسياحة</h4>
+                <p>باقات سفر فاخرة وتجارب استثنائية</p>
+            </div>
+        </div>
+
+        <!-- Category 8: الإلكترونيات -->
+        <div data-category="الإلكترونيات" data-title="الإلكترونيات" data-desc="أحدث الأجهزة الذكية والتقنيات" data-message="أحدث الأجهزة الذكية والمنتجات التقنية من أفضل الماركات العالمية." data-button="📱 إرسال القائمة" class="category-card" onclick="openModal(this)">
+            <img src="https://images.pexels.com/photos/2115216/pexels-photo-2115216.jpeg?auto=compress&cs=tinysrgb&w=600" alt="الإلكترونيات" loading="lazy"/>
+            <div class="card-overlay"></div>
+            <div class="card-content">
+                <h4>الإلكترونيات</h4>
+                <p>أحدث الأجهزة الذكية والتقنيات</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- المودال -->
+    <div class="modal-overlay hidden" id="categoryModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-header-text">
+                    <h3 id="modalTitle">عنوان الفئة</h3>
+                    <p id="modalDesc">وصف مختصر</p>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal()" aria-label="إغلاق">
+                    <span class="material-symbols-outlined" style="font-size:1.15rem;">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- نموذج الإدخال -->
+                <div class="form-state" id="formState">
+                    <div class="category-badge" id="modalBadge">
+                        <span class="material-symbols-outlined" style="font-size:0.85rem;">sell</span>
+                        <span id="badgeText">الفئة</span>
+                    </div>
+                    <p class="welcome-text" id="modalMessage">رسالة ترحيب مختصرة</p>
+                    
+                    <!-- رسالة الطلب المخصص الجميلة -->
+                    <div class="custom-order-hint">
+                        <span class="material-symbols-outlined hint-icon">lightbulb</span>
+                        <p>إذا عندك شيء معيّن في القائمة وتحتاجه، نجيبه لك بكل سهولة ✨</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label>
+                            <span class="material-symbols-outlined" style="font-size:0.9rem;">call</span>
+                            رقم الجوال
+                        </label>
+                        <input type="tel" id="phoneNumber" class="phone-input" placeholder="05xxxxxxxx" maxlength="10" inputmode="numeric" pattern="[0-9]*" autocomplete="off"/>
+                        <div class="input-hint">
+                            <span class="material-symbols-outlined" style="font-size:0.75rem;">info</span>
+                            سيتم إرسال القائمة عبر واتساب
+                        </div>
+                    </div>
+                    <button class="submit-btn" id="sendRequestBtn" onclick="sendRequest()">
+                        <span class="material-symbols-outlined" style="font-size:1.05rem;">send</span>
+                        <span id="buttonText">إرسال القائمة</span>
+                    </button>
+                </div>
+
+                <!-- حالة النجاح -->
+                <div class="success-state" id="successState">
+                    <div class="success-icon">
+                        <span class="material-symbols-outlined" style="font-size:1.75rem;">check_circle</span>
+                    </div>
+                    <h4>تم الإرسال بنجاح ✓</h4>
+                    <p>تم استلام طلبك بنجاح</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('categoryModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalMessage = document.getElementById('modalMessage');
+        const badgeText = document.getElementById('badgeText');
+        const buttonTextSpan = document.getElementById('buttonText');
+        const phoneInput = document.getElementById('phoneNumber');
+        const formState = document.getElementById('formState');
+        const successState = document.getElementById('successState');
+        const sendBtn = document.getElementById('sendRequestBtn');
+        let currentData = {};
+        let isModalOpen = false;
+
+        function openModal(card) {
+            currentData = {
+                category: card.getAttribute('data-category'),
+                title: card.getAttribute('data-title'),
+                desc: card.getAttribute('data-desc'),
+                message: card.getAttribute('data-message'),
+                buttonText: card.getAttribute('data-button')
+            };
+
+            modalTitle.textContent = currentData.title;
+            modalDesc.textContent = currentData.desc;
+            modalMessage.textContent = currentData.message;
+            badgeText.textContent = currentData.category;
+            buttonTextSpan.textContent = currentData.buttonText;
+            phoneInput.value = '';
+
+            formState.classList.remove('hidden');
+            successState.classList.remove('active');
+            sendBtn.disabled = false;
+
+            modal.classList.remove('hidden');
+            isModalOpen = true;
+
+            const dialog = modal.querySelector('.modal-dialog');
+            dialog.style.animation = 'none';
+            dialog.offsetHeight;
+            dialog.style.animation = 'slideUp 0.35s cubic-bezier(0.21, 1.11, 0.35, 1)';
+
+            setTimeout(() => {
+                if (isModalOpen) {
+                    phoneInput.focus();
+                }
+            }, 400);
+        }
+
+        function closeModal() {
+            // إزالة التركيز أولاً لمنع المشاكل
+            if (document.activeElement) {
+                document.activeElement.blur();
+            }
+            
+            modal.classList.add('hidden');
+            isModalOpen = false;
+            
+            // إعادة التمرير للجسم إذا كان معلقاً
+            document.body.style.overflow = '';
+            document.body.style.position = 'fixed';
+            document.body.style.width = '100%';
+            document.body.style.top = '0';
+            document.body.style.left = '0';
+            
+            // إعادة ضبط حالة النموذج بعد إغلاق كامل
+            setTimeout(() => {
+                formState.classList.remove('hidden');
+                successState.classList.remove('active');
+                sendBtn.disabled = false;
+                phoneInput.value = '';
+            }, 300);
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // إغلاق بالسحب للأسفل على الجوال
+        let touchStartY = 0;
+        modal.addEventListener('touchstart', function(e) {
+            if (e.target === modal) {
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        modal.addEventListener('touchmove', function(e) {
+            if (e.target === modal) {
+                const touchY = e.touches[0].clientY;
+                if (touchY - touchStartY > 80) {
+                    closeModal();
+                }
+            }
+        }, { passive: true });
+
+        phoneInput.addEventListener('focus', function(e) {
+            // منع التكبير
+            document.body.style.zoom = '1';
+        });
+
+        phoneInput.addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+        });
+
+        phoneInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendRequest();
+            }
+        });
+
+        function showToast(message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-error';
+            toast.innerHTML = `<span class="material-symbols-outlined" style="font-size:0.95rem;">error</span> ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function sendRequest() {
+            let phoneInput_val = phoneInput.value.trim();
+            let cleanNumber = phoneInput_val.replace(/\D/g, '');
+
+            if (cleanNumber.length < 9 || cleanNumber.length > 10) {
+                showToast('الرجاء إدخال رقم جوال صحيح');
+                phoneInput.style.borderColor = '#dc2626';
+                phoneInput.style.boxShadow = '0 0 0 4px rgba(220,38,38,0.08)';
+                setTimeout(() => {
+                    phoneInput.style.borderColor = '';
+                    phoneInput.style.boxShadow = '';
+                }, 2000);
+                return;
+            }
+
+            // إزالة التركيز من الحقل
+            phoneInput.blur();
+            
+            // إظهار حالة النجاح
+            formState.classList.add('hidden');
+            successState.classList.add('active');
+            sendBtn.disabled = true;
+        }
+
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.97)';
+            }, { passive: true });
+            card.addEventListener('touchend', function() {
+                this.style.transform = '';
+            }, { passive: true });
+            card.addEventListener('touchcancel', function() {
+                this.style.transform = '';
+            }, { passive: true });
+        });
+
+        // منع السلوك الافتراضي للصفحة عند فتح المودال
+        document.addEventListener('gesturestart', function(e) {
+            if (isModalOpen) {
+                e.preventDefault();
+            }
+        });
+    </script>
 </body>
 </html>
