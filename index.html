@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="صفحة brhoyy الشخصية — تجربة ويب بسيطة واحترافية مستضافة على GitHub Pages." />
+  <title>brhoyy | صفحتي</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="brhoyy">brhoyy<span>.</span></a>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="تبديل المظهر">🌙</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">أهلًا بك في صفحتي</p>
+      <h1>مرحبًا، أنا <span class="gradient-text">brhoyy</span> 👋</h1>
+      <p class="lead">
+        هذه صفحة بسيطة واحترافية بنيتها ونشرتها عبر GitHub Pages.
+        بداية صغيرة اليوم… ومشاريع أكبر قادمة بإذن الله.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#about">تعرّف عليّ</a>
+        <a class="btn btn-ghost" href="#features">ماذا أقدّم؟</a>
+      </div>
+    </section>
+
+    <section id="about" class="card about">
+      <h2>نبذة عني</h2>
+      <p>
+        أحب صناعة المحتوى والتجارب الرقمية، وأتعلم كل يوم شيئًا جديدًا في
+        التصميم والبرمجة وصناعة الفيديو. هذه الصفحة هي مساحتي الأولى على الويب.
+      </p>
+    </section>
+
+    <section id="features" class="features">
+      <article class="card feature">
+        <div class="icon">🎬</div>
+        <h3>صناعة المحتوى</h3>
+        <p>فيديوهات قصيرة وأفكار إبداعية بأسلوب ممتع وجذاب.</p>
+      </article>
+      <article class="card feature">
+        <div class="icon">💻</div>
+        <h3>تطوير الويب</h3>
+        <p>صفحات سريعة ومتجاوبة تعمل بشكل جميل على الجوال والحاسوب.</p>
+      </article>
+      <article class="card feature">
+        <div class="icon">🚀</div>
+        <h3>مشاريع قادمة</h3>
+        <p>أفكار جديدة قيد التجربة والتطوير، تابعني لترى ما هو قادم.</p>
+      </article>
+    </section>
+
+    <section class="card counter-card">
+      <h2>جرّب بنفسك</h2>
+      <p>كم مرة ستضغط الزر؟</p>
+      <div class="counter">
+        <button id="decrement" type="button" aria-label="إنقاص">−</button>
+        <output id="count">0</output>
+        <button id="increment" type="button" aria-label="زيادة">+</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>صُنع بحب بواسطة <strong>brhoyy</strong> · <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
