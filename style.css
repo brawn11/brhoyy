@@ -167,6 +167,46 @@ h1 {
 .feature .icon { font-size: 2.4rem; }
 .feature p { color: var(--muted); margin-bottom: 0; }
 
+.links-card { text-align: center; margin-bottom: 24px; }
+.links-card > p { color: var(--muted); }
+
+.social-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+  text-align: start;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.social-link:hover { transform: translateY(-4px); }
+
+.social-link.instagram:hover { border-color: #e1306c; }
+.social-link.github:hover { border-color: var(--accent-2); }
+
+.social-icon { font-size: 1.9rem; }
+
+.social-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  flex: 1;
+}
+.social-text small { color: var(--muted); direction: ltr; text-align: end; }
+
+.social-arrow { color: var(--muted); font-size: 1.2rem; }
+
 .counter-card { text-align: center; }
 .counter-card p { color: var(--muted); }
 
